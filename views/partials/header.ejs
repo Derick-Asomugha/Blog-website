@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>blog-website</title>
+      <script src="https://cdn.tailwindcss.com"></script>
+       <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body min-h-screen>
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-16 items-center">
+      <!-- Logo -->
+      <div class="text-xl font-bold text-gray-900">MyBlog</div>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex space-x-8 text-gray-700">
+        <a href="/" class="hover:text-blue-500">Home</a>
+        <a href="/about" class="hover:text-blue-500">About</a>
+        <a href="/contact" class="hover:text-blue-500">Contact</a>
+        <a href="/compose" class="hover:text-blue-500">compose</a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <div class="md:hidden">
+        <button onclick="toggleMenu()" id="menu-btn">
+          <!-- Icons as Unicode or simple SVGs -->
+          <svg id="menu-icon" class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="close-icon" class="h-6 w-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown Menu -->
+  <div id="mobile-menu" class="md:hidden px-4 pb-4 space-y-2 bg-white shadow-md hidden">
+    <a href="/" class="block hover:text-blue-500">Home</a>
+    <a href="/about" class="block hover:text-blue-500">About</a>
+    <a href="/blog" class="block hover:text-blue-500">Blog</a>
+    <a href="/contact" class="block hover:text-blue-500">Contact</a>
+  </div>
+</nav>
+
+<script>
+  function toggleMenu() {
+    const menu = document.getElementById("mobile-menu");
+    const menuIcon = document.getElementById("menu-icon");
+    const closeIcon = document.getElementById("close-icon");
+
+    menu.classList.toggle("hidden");
+    menuIcon.classList.toggle("hidden");
+    closeIcon.classList.toggle("hidden");
+  }
+</script>

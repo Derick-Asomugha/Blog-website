@@ -1,0 +1,10 @@
+.intro{
+    font-size: 1vh;
+    color: black;
+}
+.outline{
+    outline: black;
+}
+.footer{
+    position: fixed;
+}

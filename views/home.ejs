@@ -1,0 +1,38 @@
+<%- include("partials/header") %>
+
+<div class="max-w-4xl mx-auto mt-12 px-4">
+  <!-- Page Heading -->
+  <h1 class="text-4xl font-bold text-gray-800 mb-6 text-center">Welcome to My Blog</h1>
+
+  <!-- Introduction Section -->
+  <p class="text-lg text-gray-700 leading-relaxed bg-gray-50 p-6 rounded-md shadow mb-10">
+  <%= introduction %>
+</p>
+
+<!-- Blog Posts Section -->
+<div class="space-y-8">
+  <% savedPost.forEach(function(post, i){ %>
+    <div class="relative bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
+      <article>
+        <h2 class="text-2xl font-semibold text-blue-700 mb-2"><%= post.title %></h2>
+        <p class="text-gray-800 leading-relaxed">
+          <%= post.post.length > 100 ? post.post.substring(0, 100) + "..." : post.post %>
+          <a href="/post/<%= post.title.replace(/\s+/g, '-').toLowerCase() %>">Read More</a>
+        </p>
+      </article>
+      
+      <form action="/deletedPost" method="post" class="absolute bottom-2 right-4">
+        <input type="hidden" name="index" value="<%= i %>">
+        <button 
+          type="submit" 
+          class="text-xs text-red-600 hover:text-red-800 font-medium underline"
+        >
+          Delete
+        </button>
+      </form>
+    </div>
+  <% }) %>
+</div>
+
+
+<%- include("partials/footer") %>
